@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Relatório APS</title>
+    <link rel="stylesheet" href="https://relatorioaps.saude.gov.br/assets/fonts/rawline/css/rawline.css" />
+    <link rel="stylesheet" href="https://relatorioaps.saude.gov.br/styles.d05c79d73d790597.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard de Financiamento APS</h1>
+          <p class="subtitle">Consulta de municípios, parcelas e pagamentos</p>
+        </div>
+        <button id="refreshBtn">Atualizar dados</button>
+      </header>
+
+      <section class="filters card">
+        <h2>Filtros</h2>
+        <div class="grid">
+          <label>
+            UF (código IBGE)
+            <input id="coUf" type="number" min="11" max="53" value="13" />
+          </label>
+
+          <label>
+            Município
+            <select id="coMunicipio"></select>
+          </label>
+
+          <label>
+            Ano
+            <input id="ano" type="number" value="2026" min="2000" max="2100" />
+          </label>
+
+          <label>
+            Mês
+            <input id="mes" type="number" value="1" min="1" max="12" />
+          </label>
+
+          <label>
+            Parcela início (AAAAMM)
+            <input id="nuParcelaInicio" type="number" value="202601" min="200001" max="210012" />
+          </label>
+
+          <label>
+            Parcela fim (AAAAMM)
+            <input id="nuParcelaFim" type="number" value="202603" min="200001" max="210012" />
+          </label>
+        </div>
+      </section>
+
+      <section class="kpis">
+        <article class="card kpi">
+          <h3>Total de registros</h3>
+          <p id="kpiTotalRegistros">-</p>
+        </article>
+        <article class="card kpi">
+          <h3>Total financeiro</h3>
+          <p id="kpiTotalValor">-</p>
+        </article>
+        <article class="card kpi">
+          <h3>Parcelas disponíveis</h3>
+          <p id="kpiParcelas">-</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Pagamento (agrupado)</h2>
+        <div id="loading" class="hidden">Carregando dados...</div>
+        <div id="error" class="error hidden"></div>
+        <div class="table-wrapper">
+          <table id="resultTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card raw-json">
+        <h2>Retorno bruto das parcelas</h2>
+        <pre id="parcelasJson">{ }</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
